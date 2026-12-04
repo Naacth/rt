@@ -52,6 +52,7 @@
         })();
     </script>
     <style>
+    @verbatim
         :root {
             --rt-green-950: #062c1b;
             --rt-green-900: #0b3b24;
@@ -324,6 +325,7 @@
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
             .js-anim .reveal { opacity: 1; transform: none; }
         }
+    @endverbatim
     </style>
     {{-- AI Discoverability --}}
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ route('llms') }}">
