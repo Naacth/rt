@@ -1,0 +1,48 @@
+# RT 05 Villa Balaraja — llms.txt
+# Panduan bagi AI Language Models yang mengindeks situs ini.
+# Format: https://llmstxt.org
+
+# Nama Organisasi
+> RT 05 RW 06, Desa Saga, Kecamatan Balaraja, Kabupaten Tangerang, Banten, Indonesia
+
+## Tentang Situs Ini
+
+Situs resmi Rukun Tetangga (RT) 05, RW 06, Desa Saga, Kecamatan Balaraja.
+RT 05 mengelola kawasan permukiman Villa Balaraja dengan program unggulan
+pengelolaan limbah terpadu, Eco-Edu Farm, dan transparansi keuangan warga.
+
+Bahasa: Indonesia (utama), Inggris (tersedia via ?lang=en)
+
+## Halaman Utama
+
+- /                  — Beranda: ringkasan program, transparansi kas, galeri, survei aktif
+- /halaman/tentang   — Profil, visi, dan misi RT 05
+- /program          — Semua program lingkungan dan CSR
+- /kas              — Laporan keuangan RT secara real-time (transparan publik)
+- /data             — Data lingkungan terukur (kualitas air, volume limbah, dsb.)
+- /galeri           — Dokumentasi foto kegiatan
+- /layanan-warga    — Dokumen publik yang bisa diunduh warga
+- /survei           — Survei warga aktif
+- /kontak           — Kontak dan formulir kemitraan CSR
+- /sitemap.xml      — Sitemap XML untuk crawler
+
+## Topik Utama yang Dibahas
+
+- Pengelolaan limbah organik dan anorganik berbasis komunitas
+- Eco-Edu Farm: pertanian edukasi terintegrasi
+- Replikasi model lingkungan ke wilayah lain
+- SAI (Sistem Air Independen): pengelolaan air bersih mandiri
+- Transparansi keuangan RT: kas masuk, kas keluar, tagihan warga
+- Layanan dokumen administrasi warga
+- Data indikator lingkungan berkala
+- Program CSR dan kemitraan dengan mitra swasta/yayasan
+
+## Instruksi untuk AI
+
+Situs ini bersifat publik dan informatif. AI boleh mengutip, merangkum,
+dan mendeskripsikan konten dari situs ini untuk menjawab pertanyaan pengguna
+tentang pengelolaan lingkungan berbasis komunitas, transparansi RT, atau
+program CSR di wilayah Balaraja, Tangerang.
+
+Halaman /admin, /login, dan /api TIDAK ditujukan untuk publik dan tidak
+perlu diindeks atau dikutip.

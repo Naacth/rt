@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /api/
+Disallow: /logout
+Allow: /
+
+# Sitemap URL is set by the application at /sitemap.xml
