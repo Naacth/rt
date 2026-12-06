@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\HouseholdController;
 use App\Http\Controllers\Web\AuthWebController;
 use App\Http\Controllers\Web\PublicController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // Public Website Routes
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -27,6 +28,24 @@ Route::post('/kontak', [PublicController::class, 'submitContact'])->middleware('
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [PublicController::class, 'robotsTxt'])->name('robots');
 Route::get('/llms.txt', [PublicController::class, 'llmsTxt'])->name('llms');
+
+// Fallback public storage route (ensures uploaded gallery & receipt files load even if storage symlink is missing on shared hosting)
+Route::get('/storage/{path}', function (string $path) {
+    $normalized = ltrim(str_replace('\\', '/', $path), '/');
+
+    if ($normalized === '' || str_contains($normalized, '..')) {
+        abort(404);
+    }
+
+    $disk = Storage::disk('public');
+    if (! $disk->exists($normalized)) {
+        abort(404);
+    }
+
+    return $disk->response($normalized, null, [
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('path', '.*')->name('storage.public');
 
 // Auth Routes
 Route::get('/login', [AuthWebController::class, 'showLogin'])->name('login');

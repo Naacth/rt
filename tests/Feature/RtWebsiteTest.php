@@ -278,5 +278,9 @@ class RtWebsiteTest extends TestCase
         $detailResponse->assertSee($gallery->photos[0]->image_path);
         $detailResponse->assertSee($gallery->photos[1]->image_path);
         $detailResponse->assertSee($gallery->photos[2]->image_path);
+
+        // Public storage fallback route serves uploaded gallery photos & blocks path traversal
+        $this->get('/'.$gallery->photos[0]->image_path)->assertOk();
+        $this->get('/storage/../.env')->assertNotFound();
     }
 }
