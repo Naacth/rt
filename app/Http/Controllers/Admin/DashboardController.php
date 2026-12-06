@@ -41,9 +41,13 @@ class DashboardController extends Controller
         ];
 
         $cashSummary = $this->cashService->getPeriodSummary(now()->format('Y-m'));
+        $pendingExpenses = CashTransaction::with(['category', 'creator'])
+            ->where('status', CashTransaction::STATUS_PENDING)
+            ->orderByDesc('trx_date')
+            ->get();
         $recentLogs = ActivityLog::with('user')->orderByDesc('created_at')->take(10)->get();
 
-        return view('admin.dashboard', compact('stats', 'cashSummary', 'recentLogs'));
+        return view('admin.dashboard', compact('stats', 'cashSummary', 'pendingExpenses', 'recentLogs'));
     }
 
     public function pages(): View
