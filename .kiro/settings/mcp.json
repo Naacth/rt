@@ -4,7 +4,7 @@
       "command": "npx",
       "args": ["-y", "@hostinger/mcp@latest"],
       "env": {
-        "HOSTINGER_API_TOKEN": "${HOSTINGER_API_TOKEN}"
+        "HOSTINGER_API_TOKEN": "znP2xFGODYXZI2o2JT47uvXKwvLaQTxJcqDRzfCs143be38dnih"
       },
       "disabled": false,
       "autoApprove": []

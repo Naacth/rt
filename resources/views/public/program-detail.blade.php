@@ -3,7 +3,7 @@
 @section('title', $program->localized('title') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
-<section class="py-5">
+<section class="page-hero py-5">
     <div class="container hero-animate">
         <a href="{{ route('programs.index') }}" class="btn btn-sm btn-outline-secondary btn-rt px-3 mb-4">
             <i class="bi bi-arrow-left me-1"></i>{{ __('app.common.all_programs') }}

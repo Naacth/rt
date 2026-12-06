@@ -7,6 +7,7 @@
 
 <!-- Hero + Quick Contact Form -->
 <section class="hero-section py-5 py-lg-6">
+    <div class="hero-grid"></div>
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
     <div class="container py-lg-4 position-relative">
@@ -43,8 +44,8 @@
                 </div>
             </div>
             <div class="col-lg-5 hero-animate-delay">
-                <div class="card border-0 shadow-lg text-dark rounded-4 overflow-hidden">
-                    <div class="card-body p-4 p-lg-4">
+                <div class="card glass-card border-0 text-dark rounded-4 overflow-hidden">
+                    <div class="card-body p-4">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <span class="icon-box"><i class="bi bi-chat-dots-fill"></i></span>
                             <div>

@@ -3,9 +3,10 @@
 @section('title', __('app.nav.gallery') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
-<section class="py-5 bg-white border-bottom">
-    <div class="container">
-        <h1 class="section-title display-6">{{ __('app.sections.gallery') }}</h1>
+<section class="page-hero py-5">
+    <div class="container hero-animate">
+        <span class="badge badge-soft-green mb-2">{{ __('app.nav.gallery') }}</span>
+        <h1 class="section-title display-6 mb-0">{{ __('app.sections.gallery') }}</h1>
         <div class="d-flex flex-wrap gap-2 mt-3">
             <a href="{{ route('gallery.index') }}" class="btn btn-sm {{ !$selectedAlbum ? 'btn-success' : 'btn-outline-success' }}">Semua Album</a>
             @foreach($albums as $album)
@@ -20,7 +21,7 @@
         <div class="row g-4">
             @forelse($items as $item)
                 <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden card-hover h-100" role="button"
+                    <div class="card card-rt card-hover overflow-hidden h-100" role="button"
                          data-bs-toggle="modal" data-bs-target="#lightboxModal"
                          data-img="{{ asset($item->image_path) }}"
                          data-title="{{ $item->title }}"

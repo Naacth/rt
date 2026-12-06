@@ -3,9 +3,10 @@
 @section('title', __('app.documents.title') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
-<section class="py-5 bg-white border-bottom">
-    <div class="container">
-        <h1 class="section-title display-6">{{ __('app.documents.title') }}</h1>
+<section class="page-hero py-5">
+    <div class="container hero-animate">
+        <span class="badge badge-soft-green mb-2">Layanan Warga</span>
+        <h1 class="section-title display-6 mb-2">{{ __('app.documents.title') }}</h1>
         <p class="text-secondary">{{ __('app.documents.subtitle') }}</p>
         <form method="GET" class="row g-2 mt-3">
             <div class="col-md-5">
@@ -32,7 +33,7 @@
         <div class="row g-4">
             @forelse($documents as $doc)
                 <div class="col-lg-6">
-                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card card-rt h-100">
                         <div class="card-body p-4 d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <span class="badge badge-soft-green">{{ $doc->category?->localizedName() }}</span>

@@ -3,9 +3,10 @@
 @section('title', __('app.nav.surveys') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
-<section class="py-5 bg-white border-bottom">
-    <div class="container">
-        <h1 class="section-title display-6">{{ __('app.sections.active_surveys') }}</h1>
+<section class="page-hero py-5">
+    <div class="container hero-animate">
+        <span class="badge badge-soft-green mb-2">{{ __('app.nav.surveys') }}</span>
+        <h1 class="section-title display-6 mb-2">{{ __('app.sections.active_surveys') }}</h1>
         <p class="text-secondary mb-0">Partisipasi warga tanpa login untuk meningkatkan pelayanan dan program lingkungan RT 05.</p>
     </div>
 </section>
@@ -13,7 +14,7 @@
 <section class="py-5">
     <div class="container">
         @forelse($surveys as $survey)
-            <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card card-rt mb-4">
                 <div class="card-body p-4">
                     <h4 class="fw-bold text-success">{{ $survey->localizedTitle() }}</h4>
                     <p class="text-secondary small">{{ $survey->localizedDescription() }}</p>

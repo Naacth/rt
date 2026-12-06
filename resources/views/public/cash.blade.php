@@ -3,8 +3,8 @@
 @section('title', __('app.nav.cash') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
-<section class="py-5 bg-white border-bottom">
-    <div class="container">
+<section class="page-hero py-5">
+    <div class="container hero-animate">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
             <div>
                 <h1 class="section-title display-6 mb-1">{{ __('app.sections.cash_summary') }}</h1>
@@ -28,25 +28,25 @@
     <div class="container">
         <div class="row g-3 mb-4">
             <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+                <div class="card card-rt h-100"><div class="card-body p-4">
                     <div class="small text-muted">{{ __('app.cash.opening_balance') }}</div>
                     <div class="fs-5 fw-bold">Rp {{ number_format($summary['opening_balance'], 0, ',', '.') }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+                <div class="card card-rt h-100"><div class="card-body p-4">
                     <div class="small text-muted">{{ __('app.cash.total_income') }}</div>
                     <div class="fs-5 fw-bold text-success">+ Rp {{ number_format($summary['total_income'], 0, ',', '.') }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body">
+                <div class="card card-rt h-100"><div class="card-body p-4">
                     <div class="small text-muted">{{ __('app.cash.total_expense') }}</div>
                     <div class="fs-5 fw-bold text-danger">- Rp {{ number_format($summary['total_expense'], 0, ',', '.') }}</div>
                 </div></div>
             </div>
             <div class="col-md-3 col-6">
-                <div class="card border-0 shadow-sm rounded-4 bg-success text-white h-100"><div class="card-body">
+                <div class="card border-0 text-white h-100" style="background: linear-gradient(145deg, #14532d, #16a34a);"><div class="card-body p-4">
                     <div class="small opacity-75">{{ __('app.cash.current_balance') }}</div>
                     <div class="fs-5 fw-bold">Rp {{ number_format($summary['closing_balance'], 0, ',', '.') }}</div>
                 </div></div>
@@ -55,7 +55,7 @@
 
         <div class="row g-4 mb-4">
             <div class="col-lg-5">
-                <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card card-rt h-100">
                     <div class="card-body p-4">
                         <h5 class="fw-bold mb-3">Pengeluaran per Kategori ({{ $period }})</h5>
                         @if($summary['expense_by_category']->isNotEmpty())
@@ -67,7 +67,7 @@
                 </div>
             </div>
             <div class="col-lg-7">
-                <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card card-rt h-100">
                     <div class="card-body p-4">
                         <h5 class="fw-bold mb-3">Statistik Hunian Wilayah (Agregat)</h5>
                         <div class="row g-3 mb-3">
@@ -94,7 +94,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card card-rt">
             <div class="card-body p-4">
                 <h5 class="fw-bold mb-3">Buku Kas Umum ({{ $period }})</h5>
                 <div class="table-responsive">

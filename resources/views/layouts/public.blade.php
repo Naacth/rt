@@ -325,6 +325,102 @@
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
             .js-anim .reveal { opacity: 1; transform: none; }
         }
+
+        ::selection { background: #bbf7d0; color: #052e16; }
+
+        body {
+            background:
+                radial-gradient(ellipse 80% 50% at 0% -10%, rgba(16, 185, 129, 0.08), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 100% 0%, rgba(20, 83, 45, 0.05), transparent 45%),
+                var(--rt-surface);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse at 28% 40%, #000 15%, transparent 72%);
+            -webkit-mask-image: radial-gradient(ellipse at 28% 40%, #000 15%, transparent 72%);
+            pointer-events: none;
+        }
+        .py-lg-6 { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+
+        .form-control, .form-select {
+            border-radius: 0.9rem;
+            border-color: rgba(20, 83, 45, 0.14);
+            background-color: #fff;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .form-control:not(.form-control-sm), .form-select:not(.form-select-sm) {
+            padding: 0.7rem 0.95rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+        }
+        .form-label { font-weight: 600; font-size: 0.88rem; color: #334155; }
+
+        .btn { border-radius: 999px; font-weight: 600; }
+        .btn-success {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            border: none;
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.22);
+        }
+        .btn-success:hover, .btn-success:focus {
+            background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+        }
+        .btn-outline-success { border-radius: 999px; font-weight: 600; }
+        .btn-outline-light { backdrop-filter: blur(8px); }
+
+        .card {
+            border: 1px solid var(--rt-border);
+            border-radius: 1.25rem;
+        }
+        .alert { border-radius: 1rem; }
+        .table thead th {
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 700;
+            border-bottom-color: var(--rt-border);
+        }
+        .table { --bs-table-bg: transparent; }
+        .modal-content { border: 0; border-radius: 1.25rem; overflow: hidden; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 24px 50px rgba(5, 24, 15, 0.28);
+        }
+
+        footer.site-footer {
+            position: relative;
+        }
+        footer.site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #34d399, #fde047, #16a34a);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #fff;
+                border: 1px solid var(--rt-border);
+                border-radius: 1.15rem;
+                padding: 0.85rem;
+                margin-top: 0.75rem;
+                box-shadow: var(--rt-shadow-md);
+            }
+            .lang-pill { margin-bottom: 0.25rem; }
+        }
     @endverbatim
     </style>
     {{-- AI Discoverability --}}
@@ -333,13 +429,13 @@
     {{-- JSON-LD: Organization structured data for AI & search engines --}}
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "GovernmentOrganization",
+        "@@context": "https://schema.org",
+        "@@type": "GovernmentOrganization",
         "name": "{{ $settings['org_name'] ?? 'RT 05 Villa Balaraja' }}",
         "description": "{{ $settings['tagline_'.app()->getLocale()] ?? '' }}",
         "url": "{{ url('/') }}",
         "address": {
-            "@type": "PostalAddress",
+            "@@type": "PostalAddress",
             "streetAddress": "{{ $settings['contact_address'] ?? '' }}",
             "addressLocality": "{{ $settings['org_area'] ?? 'Desa Saga, Kec. Balaraja' }}",
             "addressRegion": "Banten",
@@ -465,7 +561,7 @@
         <i class="bi bi-arrow-up"></i>
     </button>
 
-    <footer class="mt-5 pt-5 pb-4">
+    <footer class="site-footer mt-5 pt-5 pb-4">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4">

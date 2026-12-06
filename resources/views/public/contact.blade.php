@@ -3,13 +3,20 @@
 @section('title', __('app.nav.contact') . ' — ' . ($settings['org_name'] ?? 'RT 05 Villa Balaraja'))
 
 @section('content')
+<section class="page-hero py-5">
+    <div class="container hero-animate">
+        <span class="badge badge-soft-green mb-2">{{ __('app.nav.contact') }}</span>
+        <h1 class="section-title display-6 mb-2">{{ __('app.hero.quick_contact') }}</h1>
+        <p class="text-secondary mb-0">Aspirasi warga, pertanyaan layanan, dan kemitraan CSR.</p>
+    </div>
+</section>
+
 <section class="py-5">
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-7">
-                <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body p-4">
-                        <h1 class="section-title h3 mb-3">{{ __('app.hero.quick_contact') }}</h1>
+                <div class="card card-rt">
+                    <div class="card-body p-4 p-lg-5">
                         <form action="{{ route('contact.store') }}" method="POST">
                             @csrf
                             <input type="text" name="_hp_website" class="d-none" tabindex="-1" autocomplete="off">
@@ -31,13 +38,13 @@
                                 <label class="form-label">{{ __('app.form.message') }}</label>
                                 <textarea name="message" rows="5" class="form-control" required>{{ old('message') }}</textarea>
                             </div>
-                            <button type="submit" class="btn btn-success fw-semibold">{{ __('app.form.submit') }}</button>
+                            <button type="submit" class="btn btn-success btn-rt px-4">{{ __('app.form.submit') }}</button>
                         </form>
                     </div>
                 </div>
             </div>
             <div class="col-lg-5">
-                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card card-rt mb-4">
                     <div class="card-body p-4">
                         <h5 class="fw-bold text-success">Sekretariat RT 05 Villa Balaraja</h5>
                         <p class="small text-secondary">{{ $settings['contact_address'] ?? '' }}</p>
@@ -45,7 +52,7 @@
                         <p class="small mb-0"><i class="bi bi-envelope me-2 text-success"></i>{{ $settings['contact_email'] ?? '' }}</p>
                     </div>
                 </div>
-                <div class="card border-0 bg-success text-white rounded-4">
+                <div class="card border-0 text-white rounded-4" style="background: linear-gradient(145deg, #0b3b24, #15803d);">
                     <div class="card-body p-4">
                         <h5 class="fw-bold">Donasi & Kemitraan CSR</h5>
                         <p class="small opacity-90">{{ $settings['donation_note_'.app()->getLocale()] ?? '' }}</p>
