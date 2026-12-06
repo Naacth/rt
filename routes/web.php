@@ -16,6 +16,7 @@ Route::get('/program', [PublicController::class, 'programs'])->name('programs.in
 Route::get('/program/{slug}', [PublicController::class, 'programDetail'])->name('programs.show');
 Route::get('/data', [PublicController::class, 'data'])->name('data.index');
 Route::get('/galeri', [PublicController::class, 'gallery'])->name('gallery.index');
+Route::get('/galeri/{gallery}', [PublicController::class, 'galleryDetail'])->name('gallery.show');
 Route::get('/kas', [PublicController::class, 'cash'])->name('cash.public');
 Route::get('/layanan-warga', [PublicController::class, 'documents'])->name('documents.public');
 Route::get('/layanan-warga/{id}/unduh', [PublicController::class, 'downloadDocument'])->name('documents.download');
@@ -59,6 +60,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,ad
 
         Route::get('/gallery', [CmsController::class, 'gallery'])->name('gallery.index');
         Route::post('/gallery', [CmsController::class, 'storeGallery'])->name('gallery.store');
+        Route::post('/gallery/{gallery}/photos', [CmsController::class, 'addGalleryPhotos'])->name('gallery.photos.store');
+        Route::delete('/gallery/{gallery}/photos/{photo}', [CmsController::class, 'destroyGalleryPhoto'])->name('gallery.photos.destroy');
         Route::delete('/gallery/{gallery}', [CmsController::class, 'destroyGallery'])->name('gallery.destroy');
 
         Route::get('/testimonials', [CmsController::class, 'testimonials'])->name('testimonials.index');

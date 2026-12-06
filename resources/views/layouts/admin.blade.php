@@ -111,6 +111,7 @@
         /* ---------- Main Content ---------- */
         .rt-main {
             flex-grow: 1;
+            min-width: 0;
             padding: 1.5rem 1.5rem 3rem;
             min-height: 100vh;
             background: var(--rt-bg);
@@ -244,21 +245,10 @@
 </head>
 <body>
 
-<!-- Mobile Header -->
-<header class="rt-header">
-    <button class="rt-toggle-sidebar" type="button" data-bs-toggle="offcanvas" data-bs-target="#rtSidebarOffcanvas" aria-controls="rtSidebarOffcanvas">
-        <i class="bi bi-list"></i>
-    </button>
-    <div class="text-start">
-        <h2>@yield('page_title', 'Dashboard')</h2>
-        <p class="mb-0">@yield('page_subtitle', '')</p>
-    </div>
-    <a href="{{ route('home') }}" class="btn btn-sm btn-outline-secondary" title="Kunjungi Situs Publik"><i class="bi bi-globe me-1"></i> Situs</a>
-</header>
-
+<div class="d-lg-flex min-vh-100">
 <!-- Desktop Sidebar -->
 <aside class="rt-sidebar d-none d-lg-block">
-    <a href="{{ route('admin.dashboard') }}" class="rt-sidebar brand">
+    <a href="{{ route('admin.dashboard') }}" class="brand">
         <i class="bi bi-tree-fill text-success me-2"></i>
         <span class="brand-text">RT 05 Admin</span>
     </a>
@@ -304,7 +294,7 @@
         @endif
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.logs') ? 'active' : '' }}" href="{{ route('admin.logs') }}"><i class="bi bi-clock-history"></i> <span>Log Aktivitas</span></a></li>
 
-        <li class="nav-item mt-4 pt-3 border-top border-secondary">
+        <li class="nav-item mt-4 pt-3 border-top border-secondary px-3">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn btn-outline-danger btn-sm w-100"><i class="bi bi-box-arrow-left me-1"></i> <span>Keluar</span></button>
@@ -312,6 +302,44 @@
         </li>
     </ul>
 </aside>
+
+<div class="rt-main">
+    <!-- Mobile Header -->
+    <header class="rt-header">
+        <button class="rt-toggle-sidebar" type="button" data-bs-toggle="offcanvas" data-bs-target="#rtSidebarOffcanvas" aria-controls="rtSidebarOffcanvas">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="text-start">
+            <h2>@yield('page_title', 'Dashboard')</h2>
+            <p class="mb-0">@yield('page_subtitle', '')</p>
+        </div>
+        <a href="{{ route('home') }}" class="btn btn-sm btn-outline-secondary" title="Kunjungi Situs Publik"><i class="bi bi-globe me-1"></i> Situs</a>
+    </header>
+
+    <!-- Flash Messages -->
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-x-circle-fill me-2"></i>{{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Ada kesalahan pada form:
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <ul class="mb-0 mt-2 small">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+        </div>
+    @endif
+
+    @yield('content')
+</div>
+</div>
 
 <!-- Mobile Offcanvas Sidebar -->
 <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="rtSidebarOffcanvas">
@@ -347,31 +375,6 @@
             <li class="nav-item mt-3 pt-3 border-top border-secondary"><form method="POST" action="{{ route('logout') }}">@csrf <button class="btn btn-danger btn-sm w-100">Keluar</button></form></li>
         </ul>
     </div>
-</div>
-
-<div class="rt-main">
-    <!-- Flash Messages -->
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show">
-            <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show">
-            <i class="bi bi-x-circle-fill me-2"></i>{{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-    @if($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i> Ada kesalahan pada form:
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            <ul class="mb-0 mt-2 small">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-        </div>
-    @endif
-
-    @yield('content')
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

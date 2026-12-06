@@ -7,6 +7,7 @@ use App\Models\CashCategory;
 use App\Models\CashTransaction;
 use App\Models\Document;
 use App\Models\DocumentCategory;
+use App\Models\Gallery;
 use App\Models\Household;
 use App\Models\Invoice;
 use App\Models\Survey;
@@ -240,5 +241,42 @@ class RtWebsiteTest extends TestCase
         auth()->logout();
         $this->get("/layanan-warga/{$doc->id}/unduh")->assertOk();
         $this->assertSame(1, $doc->fresh()->download_count);
+    }
+
+    public function test_gallery_multi_photo_upload_shows_cover_on_home_and_all_on_detail(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::where('email', 'admin@rt05.test')->firstOrFail();
+
+        $this->actingAs($admin)->post('/admin/gallery', [
+            'title' => 'Lomba Kebersihan Blok',
+            'album' => 'Lingkungan',
+            'caption_id' => 'Dokumentasi lomba kebersihan antar blok.',
+            'taken_at' => now()->toDateString(),
+            'is_featured' => '1',
+            'images' => [
+                UploadedFile::fake()->image('foto1.jpg'),
+                UploadedFile::fake()->image('foto2.jpg'),
+                UploadedFile::fake()->image('foto3.jpg'),
+            ],
+        ])->assertRedirect();
+
+        $gallery = Gallery::where('title', 'Lomba Kebersihan Blok')->with('photos')->firstOrFail();
+        $this->assertCount(3, $gallery->photos);
+        $this->assertSame($gallery->photos[0]->image_path, $gallery->image_path);
+
+        // Homepage shows cover photo and link to detail, not the extra photos
+        $homeResponse = $this->get('/')->assertOk();
+        $homeResponse->assertSee($gallery->photos[0]->image_path);
+        $homeResponse->assertDontSee($gallery->photos[1]->image_path);
+        $homeResponse->assertDontSee($gallery->photos[2]->image_path);
+        $homeResponse->assertSee(route('gallery.show', $gallery));
+
+        // Detail page shows all 3 photos
+        $detailResponse = $this->get(route('gallery.show', $gallery))->assertOk();
+        $detailResponse->assertSee($gallery->photos[0]->image_path);
+        $detailResponse->assertSee($gallery->photos[1]->image_path);
+        $detailResponse->assertSee($gallery->photos[2]->image_path);
     }
 }

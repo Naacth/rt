@@ -5,6 +5,11 @@
 @section('page_subtitle', 'Ringkasan operasional website, kas RT, dan layanan warga')
 
 @section('content')
+<div class="d-none d-lg-block mb-4">
+    <h2 class="fw-bold mb-1">Dashboard Pengurus</h2>
+    <p class="text-muted mb-0">Ringkasan operasional website, kas RT, dan layanan warga</p>
+</div>
+
 <!-- Stat Cards -->
 <div class="row g-3 mb-4">
     <div class="col-xl-3 col-md-6">

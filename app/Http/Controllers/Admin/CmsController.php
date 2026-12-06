@@ -8,6 +8,7 @@ use App\Models\ContactMessage;
 use App\Models\Dataset;
 use App\Models\DatasetEntry;
 use App\Models\Gallery;
+use App\Models\GalleryPhoto;
 use App\Models\Partner;
 use App\Models\Program;
 use App\Models\Survey;
@@ -15,6 +16,7 @@ use App\Models\Testimonial;
 use App\Services\ExportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
@@ -97,7 +99,7 @@ class CmsController extends Controller
 
     public function gallery(): View
     {
-        $items = Gallery::orderBy('order')->orderByDesc('id')->get();
+        $items = Gallery::with('photos')->orderBy('order')->orderByDesc('id')->get();
 
         return view('admin.cms.gallery', compact('items'));
     }
@@ -111,31 +113,108 @@ class CmsController extends Controller
             'caption_en' => ['nullable', 'string'],
             'taken_at' => ['nullable', 'date'],
             'is_featured' => ['nullable', 'boolean'],
-            'images' => ['required', 'array'],
+            'images' => ['required', 'array', 'min:1'],
             'images.*' => ['image', 'max:5120'],
         ]);
 
-        foreach ($request->file('images') as $index => $file) {
-            $path = $file->store('gallery', 'public');
-            Gallery::create([
-                'title' => count($request->file('images')) > 1 ? $validated['title'].' #'.($index + 1) : $validated['title'],
-                'album' => $validated['album'],
-                'image_path' => 'storage/'.$path,
-                'caption_id' => $validated['caption_id'] ?? null,
-                'caption_en' => $validated['caption_en'] ?? null,
-                'taken_at' => $validated['taken_at'] ?? now()->toDateString(),
-                'is_featured' => $request->boolean('is_featured'),
+        $storedPaths = [];
+        foreach ($request->file('images') as $file) {
+            $storedPaths[] = 'storage/'.$file->store('gallery', 'public');
+        }
+
+        $gallery = Gallery::create([
+            'title' => $validated['title'],
+            'album' => $validated['album'],
+            'image_path' => $storedPaths[0],
+            'caption_id' => $validated['caption_id'] ?? null,
+            'caption_en' => $validated['caption_en'] ?? null,
+            'taken_at' => $validated['taken_at'] ?? now()->toDateString(),
+            'is_featured' => $request->boolean('is_featured'),
+        ]);
+
+        foreach ($storedPaths as $index => $path) {
+            $gallery->photos()->create([
+                'image_path' => $path,
+                'order' => $index,
             ]);
         }
 
-        return back()->with('success', 'Foto galeri berhasil diunggah.');
+        ActivityLog::record('gallery.created', $gallery, [
+            'title' => $gallery->title,
+            'photos_count' => count($storedPaths),
+        ]);
+
+        return back()->with('success', 'Kegiatan galeri dengan '.count($storedPaths).' foto berhasil diunggah.');
+    }
+
+    public function addGalleryPhotos(Request $request, Gallery $gallery): RedirectResponse
+    {
+        $request->validate([
+            'images' => ['required', 'array', 'min:1'],
+            'images.*' => ['image', 'max:5120'],
+        ]);
+
+        // Ensure legacy single-photo activities keep their cover in gallery_photos
+        if ($gallery->photos()->count() === 0 && $gallery->image_path) {
+            $gallery->photos()->create([
+                'image_path' => $gallery->image_path,
+                'order' => 0,
+            ]);
+        }
+
+        $nextOrder = ($gallery->photos()->max('order') ?? -1) + 1;
+        $added = 0;
+
+        foreach ($request->file('images') as $file) {
+            $path = 'storage/'.$file->store('gallery', 'public');
+            $gallery->photos()->create([
+                'image_path' => $path,
+                'order' => $nextOrder++,
+            ]);
+            if (! $gallery->image_path) {
+                $gallery->update(['image_path' => $path]);
+            }
+            $added++;
+        }
+
+        return back()->with('success', $added.' foto tambahan berhasil diunggah ke kegiatan "'.$gallery->title.'".');
+    }
+
+    public function destroyGalleryPhoto(Gallery $gallery, GalleryPhoto $photo): RedirectResponse
+    {
+        abort_if($photo->gallery_id !== $gallery->id, 404);
+
+        if ($gallery->photos()->count() <= 1) {
+            return back()->with('error', 'Kegiatan minimal harus memiliki 1 foto. Gunakan tombol Hapus Kegiatan jika ingin menghapus seluruh kegiatan.');
+        }
+
+        $deletedPath = $photo->image_path;
+        $photo->delete();
+
+        if (str_starts_with($deletedPath, 'storage/')) {
+            Storage::disk('public')->delete(substr($deletedPath, 8));
+        }
+
+        if ($gallery->image_path === $deletedPath) {
+            $nextCover = $gallery->photos()->first();
+            $gallery->update(['image_path' => $nextCover?->image_path ?? '']);
+        }
+
+        return back()->with('success', 'Foto berhasil dihapus dari kegiatan.');
     }
 
     public function destroyGallery(Gallery $gallery): RedirectResponse
     {
+        $paths = $gallery->photos()->pluck('image_path')->push($gallery->image_path)->filter()->unique();
+        foreach ($paths as $path) {
+            if (str_starts_with($path, 'storage/')) {
+                Storage::disk('public')->delete(substr($path, 8));
+            }
+        }
+
         $gallery->delete();
 
-        return back()->with('success', 'Foto dihapus.');
+        return back()->with('success', 'Kegiatan galeri beserta seluruh fotonya dihapus.');
     }
 
     public function testimonials(): View

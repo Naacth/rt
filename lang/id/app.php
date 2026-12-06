@@ -68,6 +68,8 @@ return [
     ],
     'common' => [
         'read_more' => 'Selengkapnya',
+        'activity_detail' => 'Detail Kegiatan',
+        'all_gallery' => 'Semua Galeri',
         'all_programs' => 'Semua Program',
         'view_all' => 'Lihat Semua',
         'status' => 'Status',

@@ -36,6 +36,7 @@ class PublicContentController extends Controller
     public function gallery(Request $request): JsonResponse
     {
         $items = Gallery::query()
+            ->with('photos')
             ->when($request->filled('album'), fn ($q) => $q->where('album', $request->string('album')))
             ->orderBy('order')
             ->orderByDesc('taken_at')

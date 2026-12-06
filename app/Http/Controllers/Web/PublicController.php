@@ -39,7 +39,14 @@ class PublicController extends Controller
         $featuredPrograms = Program::with('partner')->where('is_featured', true)->latest('started_at')->take(3)->get();
         $partners = Partner::all();
         $testimonials = Testimonial::where('is_published', true)->latest()->take(6)->get();
-        $galleries = Gallery::where('is_featured', true)->orderBy('order')->take(6)->get();
+        $galleries = Gallery::with('photos')
+            ->withCount('photos')
+            ->where('is_featured', true)
+            ->orderBy('order')
+            ->orderByDesc('taken_at')
+            ->orderByDesc('id')
+            ->take(6)
+            ->get();
         $datasets = Dataset::with(['entries' => fn ($q) => $q->orderBy('measured_at')])->take(2)->get();
         $aboutPage = Page::where('slug', 'tentang')->first();
         $ecoFarmPage = Page::where('slug', 'eco-edu-farm')->first();
@@ -102,13 +109,24 @@ class PublicController extends Controller
         $albums = Gallery::query()->select('album')->distinct()->pluck('album');
         $selectedAlbum = $request->query('album');
         $items = Gallery::query()
+            ->with('photos')
+            ->withCount('photos')
             ->when($selectedAlbum, fn ($q) => $q->where('album', $selectedAlbum))
             ->orderBy('order')
             ->orderByDesc('taken_at')
+            ->orderByDesc('id')
             ->get();
         $settings = SiteSetting::getAllCached();
 
         return view('public.gallery', compact('albums', 'selectedAlbum', 'items', 'settings'));
+    }
+
+    public function galleryDetail(Gallery $gallery): View
+    {
+        $gallery->load('photos');
+        $settings = SiteSetting::getAllCached();
+
+        return view('public.gallery-detail', compact('gallery', 'settings'));
     }
 
     public function cash(Request $request): View
@@ -341,6 +359,10 @@ class PublicController extends Controller
 
         foreach (Program::pluck('slug') as $slug) {
             $urls[] = route('programs.show', $slug);
+        }
+
+        foreach (Gallery::pluck('id') as $id) {
+            $urls[] = route('gallery.show', $id);
         }
 
         $xml = view('public.sitemap', compact('urls'))->render();

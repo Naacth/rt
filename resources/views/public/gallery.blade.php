@@ -20,20 +20,27 @@
     <div class="container">
         <div class="row g-4">
             @forelse($items as $item)
+                @php $photoCount = $item->photos_count > 0 ? $item->photos_count : ($item->image_path ? 1 : 0); @endphp
                 <div class="col-md-4">
-                    <div class="card card-rt card-hover overflow-hidden h-100" role="button"
-                         data-bs-toggle="modal" data-bs-target="#lightboxModal"
-                         data-img="{{ asset($item->image_path) }}"
-                         data-title="{{ $item->title }}"
-                         data-caption="{{ $item->localizedCaption() }}">
-                        <img src="{{ asset($item->image_path) }}" alt="{{ $item->title }}" class="card-img-top" style="height: 220px; object-fit: cover;" loading="lazy">
-                        <div class="card-body">
+                    <div class="card card-rt card-hover overflow-hidden h-100 position-relative">
+                        <div class="img-zoom-wrap position-relative">
+                            <img src="{{ asset($item->coverImage()) }}" alt="{{ $item->title }}" class="card-img-top" style="height: 220px; object-fit: cover;" loading="lazy">
+                            @if($photoCount > 1)
+                                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2 rounded-pill px-2 py-1">
+                                    <i class="bi bi-images me-1"></i>{{ $photoCount }} Foto
+                                </span>
+                            @endif
+                        </div>
+                        <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <span class="badge badge-soft-green">{{ $item->album }}</span>
                                 <small class="text-muted">{{ $item->taken_at?->format('d M Y') }}</small>
                             </div>
                             <h6 class="fw-bold mb-1">{{ $item->title }}</h6>
-                            <p class="small text-secondary mb-0">{{ $item->localizedCaption() }}</p>
+                            <p class="small text-secondary flex-grow-1 mb-3">{{ $item->localizedCaption() }}</p>
+                            <a href="{{ route('gallery.show', $item) }}" class="btn btn-sm btn-outline-success btn-rt align-self-start px-3 stretched-link">
+                                {{ __('app.common.activity_detail') }} <i class="bi bi-arrow-right-short"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -43,33 +50,4 @@
         </div>
     </div>
 </section>
-
-<div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content rounded-4 overflow-hidden">
-            <div class="modal-header">
-                <h5 class="modal-title fw-bold" id="lightboxTitle"></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-0 bg-dark text-center">
-                <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;">
-            </div>
-            <div class="modal-footer justify-content-start">
-                <p id="lightboxCaption" class="small text-muted mb-0"></p>
-            </div>
-        </div>
-    </div>
-</div>
 @endsection
-
-@push('scripts')
-<script>
-document.getElementById('lightboxModal')?.addEventListener('show.bs.modal', function (event) {
-    const card = event.relatedTarget;
-    document.getElementById('lightboxImg').src = card.getAttribute('data-img');
-    document.getElementById('lightboxTitle').textContent = card.getAttribute('data-title');
-    document.getElementById('lightboxCaption').textContent = card.getAttribute('data-caption');
-});
-</script>
-@endpush
-

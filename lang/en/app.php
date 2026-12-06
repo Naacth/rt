@@ -68,6 +68,8 @@ return [
     ],
     'common' => [
         'read_more' => 'Read More',
+        'activity_detail' => 'Activity Detail',
+        'all_gallery' => 'All Gallery',
         'all_programs' => 'All Programs',
         'view_all' => 'View All',
         'status' => 'Status',

@@ -74,7 +74,7 @@ class AdminCmsApiController extends Controller
 
     public function galleryIndex(): JsonResponse
     {
-        return response()->json(['data' => Gallery::orderBy('order')->orderByDesc('id')->get()]);
+        return response()->json(['data' => Gallery::with('photos')->orderBy('order')->orderByDesc('id')->get()]);
     }
 
     public function galleryStore(Request $request): JsonResponse
@@ -87,20 +87,36 @@ class AdminCmsApiController extends Controller
             'taken_at' => ['nullable', 'date'],
             'order' => ['nullable', 'integer'],
             'is_featured' => ['nullable', 'boolean'],
-            'image' => ['required', 'image', 'max:5120'],
+            'image' => ['required_without:images', 'image', 'max:5120'],
+            'images' => ['required_without:image', 'array', 'min:1'],
+            'images.*' => ['image', 'max:5120'],
         ]);
 
-        $path = $request->file('image')->store('gallery', 'public');
+        $files = $request->hasFile('images') ? $request->file('images') : [$request->file('image')];
+        $storedPaths = [];
+        foreach ($files as $file) {
+            $storedPaths[] = 'storage/'.$file->store('gallery', 'public');
+        }
+
         $item = Gallery::create([
             'title' => $validated['title'],
             'album' => $validated['album'],
-            'image_path' => 'storage/'.$path,
+            'image_path' => $storedPaths[0],
             'caption_id' => $validated['caption_id'] ?? null,
             'caption_en' => $validated['caption_en'] ?? null,
             'taken_at' => $validated['taken_at'] ?? null,
             'order' => $validated['order'] ?? 0,
             'is_featured' => (bool) ($validated['is_featured'] ?? false),
         ]);
+
+        foreach ($storedPaths as $index => $path) {
+            $item->photos()->create([
+                'image_path' => $path,
+                'order' => $index,
+            ]);
+        }
+
+        $item->load('photos');
 
         ActivityLog::record('gallery.created', $item, ['title' => $item->title]);
 
